@@ -65,7 +65,14 @@ func cosineSIMD(a, b []float32) float32 {
 		normB = vecB.MulAdd(vecB, normB)
 	}
 
-	return sum(dotProduct) / (float32(math.Sqrt(float64(sum(normA)))) * float32(math.Sqrt(float64(sum(normB)))))
+	nA := float32(math.Sqrt(float64(sum(normA))))
+	nB := float32(math.Sqrt(float64(sum(normB))))
+
+	if nA == 0 || nB == 0 {
+		return 0
+	}
+
+	return sum(dotProduct) / (nA * nB)
 }
 
 func sum(v simd.Float32s) float32 {
