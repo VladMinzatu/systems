@@ -1,6 +1,5 @@
-use actix_web::{App, HttpResponse, HttpServer, Responder, get};
+use actix_web::{App, HttpResponse, HttpServer, Responder, web};
 
-#[get("/health")]
 async fn health() -> impl Responder {
     HttpResponse::Ok().json(serde_json::json!({ "status": "ok" }))
 }
@@ -8,7 +7,7 @@ async fn health() -> impl Responder {
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     println!("Listening on http://127.0.0.1:8080");
-    HttpServer::new(|| App::new().service(health))
+    HttpServer::new(|| App::new().route("/health", web::get().to(health)))
         .bind(("127.0.0.1", 8080))?
         .run()
         .await
